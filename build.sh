@@ -4,6 +4,6 @@
 set -e
 ZIG=${ZIG:-zig}
 $ZIG cc -target x86_64-windows-gnu -O2 -Wall -Wextra \
-    -o dist/ascii-video.exe src/win_main.c \
+    -o release/ascii-video.exe src/win_main.c \
     -lmfplat -lmfreadwrite -lole32 -lshlwapi -lshell32 -lcomdlg32 -luser32 -lcomctl32 -lwinmm -lm
-ls -la dist/ascii-video.exe
+ls -la release/ascii-video.exe

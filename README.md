@@ -10,7 +10,7 @@
 
 ## Запуск
 
-1. Взять `dist/ascii-video.exe`.
+1. Взять `release/ascii-video.exe`.
 2. Любой из способов:
    * перетащить видеофайл **на** `ascii-video.exe`;
    * запустить двойным кликом — откроется выбор файла;
@@ -73,7 +73,7 @@ Windows SDK не требуется. Собирается и на Linux (кро�
 Эквивалент:
 
 ```sh
-zig cc -target x86_64-windows-gnu -O2 -o dist/ascii-video.exe src/win_main.c \
+zig cc -target x86_64-windows-gnu -O2 -o release/ascii-video.exe src/win_main.c \
   -lmfplat -lmfreadwrite -lole32 -lshlwapi -lshell32 -lcomdlg32 -luser32 -lcomctl32 -lm
 ```
 
