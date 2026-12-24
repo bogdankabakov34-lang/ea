@@ -26,6 +26,7 @@
 #include <mfapi.h>
 #include <mfidl.h>
 #include <mfreadwrite.h>
+#include <mmsystem.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -562,6 +563,10 @@ static const wchar_t *pick_file(void) {
 int main(void) {
     g_out = GetStdHandle(STD_OUTPUT_HANDLE);
 
+    /* 1 ms timer resolution: without it Sleep(1) can sleep a whole 15.6 ms
+       tick and the picture starts to stutter */
+    timeBeginPeriod(1);
+
     DWORD mode = 0;
     if (!GetConsoleMode(g_out, &mode) ||
         !SetConsoleMode(g_out, mode | ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING)) {
@@ -766,5 +771,6 @@ int main(void) {
     MFShutdown();
     CoUninitialize();
     restore_console();
+    timeEndPeriod(1);
     return 0;
 }
